@@ -220,6 +220,16 @@ function Get-SystemProxyOverride {
     return $script:ProxyOverride
 }
 
+function Sync-LocalSystemProxyOverride {
+    Invoke-WithMihomoControlLock -Action {
+        $proxy = Get-SystemProxySettings
+        if ($proxy.Enabled -and $proxy.Server -eq $script:LocalProxyServer -and -not (Get-TunModeEnabled)) {
+            Set-ItemProperty -Path $script:MihomoConfig.RegistryPath -Name ProxyOverride -Value (Get-SystemProxyOverride)
+            Refresh-WinInetProxy
+        }
+    }
+}
+
 function ConvertFrom-ProxyEndpoint {
     param(
         [Parameter(Mandatory)]

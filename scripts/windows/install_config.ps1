@@ -138,6 +138,7 @@ do {
         $process = Get-Process -Name mihomo-windows-amd64 -ErrorAction SilentlyContinue |
             Where-Object Path -EQ $installedExecutable
         if ($null -ne $process -and (& $controlModule { Test-MihomoControllerAvailable })) {
+            & $controlModule { Sync-LocalSystemProxyOverride }
             Write-Host "安装完成。配置: $installedConfig；快捷方式: $shortcutDirectory"
             return
         }
