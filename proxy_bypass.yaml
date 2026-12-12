@@ -28,7 +28,6 @@ domains:
 
   # Chrome / Android / Google
   - connectivitycheck.gstatic.com
-  - www.gstatic.com
   - clients3.google.com
 
   # Firefox
