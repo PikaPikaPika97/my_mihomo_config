@@ -114,6 +114,8 @@ pwsh -NoProfile -ExecutionPolicy Bypass -File .\scripts\windows\install_config.p
 
 脚本生成并校验配置、解析 bypass，然后停止已有内核，部署文件并启动新的 `mihomo` 计划任务。配置校验使用最终会运行的那个内核。安装失败会报告错误；部署阶段失败后，修复原因并重新运行脚本。
 
+控制器就绪后，如果当前用户已启用本机系统代理（`127.0.0.1:7890`）且 TUN 已关闭，安装脚本会将最新的 `proxy_bypass.txt` 写入 Windows 代理例外列表并通知系统刷新，无需再次运行「本机系统代理」快捷方式。其他模式下跳过此步骤。
+
 | 安装位置 | 内容 |
 | --- | --- |
 | `%ProgramFiles%\mihomo` | 内核、`mihomo.ps1`、控制模块；`meta-backup` 保存替换前的旧内核 |
