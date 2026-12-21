@@ -83,13 +83,6 @@ dns:
   proxy-server-nameserver:
     - https://223.5.5.5/dns-query
     - https://223.6.6.6/dns-query
-  # MESL 节点域名使用订阅配置提供的 DNS；仅用于 provider/mesl 分支。
-  # 2026-11-22 的订阅已把节点域名由 +.911-gt2-rs.com 换为 *.dirvt.com，
-  # 这里跟随订阅更新，否则节点域名会落到公共 DNS 解析。
-  proxy-server-nameserver-policy:
-    '+.dirvt.com':
-      - https://zone.rlose.com:39933/api-query#DIRECT
-      - https://radar.rlose.com/api-query#DIRECT
   direct-nameserver:
     - https://223.5.5.5/dns-query
     - https://223.6.6.6/dns-query
