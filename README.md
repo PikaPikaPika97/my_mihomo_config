@@ -70,6 +70,22 @@ uv run --script .\scripts\generate_config.py
 
 脚本读取 `official_config.template.yaml` 和 `config.local.yaml`，合并后写入 `official_config.yaml`。它验证 `proxy-providers`。失败时保留已有的 `official_config.yaml`。
 
+### 手动同步 MESL 节点和 DNS
+
+如果使用 MESL，请在 `config.local.yaml` 中将 HTTP 提供商命名为 `mesl`，并设置缓存路径，例如 `path: ./proxy_providers/mesl.yaml`。内核需支持 `override-expr`（已在 Mihomo 1.19.33 验证）。
+
+首次安装并下载订阅后运行一次。以后如果节点突然连不通，先在面板中更新 MESL 订阅，再在仓库根目录运行同一条命令。Windows 请使用管理员 PowerShell，macOS 和 Linux 使用普通用户终端。
+
+```shell
+uv run --script scripts/sync_mesl.py
+```
+
+脚本读取本机订阅缓存，不主动下载订阅。它按 `hosts` 映射节点的 `server`，并为映射后的完整域名配置订阅 `dns.nameserver` 提供的直连 HTTPS DNS。没有映射时使用原节点域名。只支持单层域名映射，遇到无法识别的格式或与本地策略冲突时会停止。
+
+脚本将覆写、DNS 策略和用于识别上次同步内容的 `x-mesl-sync` 写入私有的 `config.local.yaml`。请勿提交该文件或手改自动生成的条目。脚本会用当前模板和本地配置重新生成并部署完整配置，其他待部署的修改也会一起生效。热重载沿用当前 TUN 开关和代理模式。重复运行时配置无变化就跳过重载。后续重新安装会沿用已同步的配置。
+
+加 `--dry-run` 可先检查和校验，无需替换配置或重载。默认数据目录为 Windows 的 `%ProgramData%\mihomo` 或 macOS、Linux 的 `$(brew --prefix)/etc/mihomo`，也可用 `--data-dir` 指定。同步需要本机 `127.0.0.1` 上的控制器。
+
 ### 解析代理 bypass
 
 bypass 列表是不走代理、直接连接的域名和网段。脚本合并 `proxy_bypass.yaml` 和可选的 `proxy_bypass.local.yaml`，按平台输出格式。
